@@ -1,0 +1,20 @@
+[package]
+name = "jiff-bug-542"
+version = "0.0.0"
+authors = ["Aphek <vcs@pheki.net>"]
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2.84"
+js-sys = "0.3.108"
+jiff = { version = "1.1.1", default-features = false, features = ["std", "alloc", "js"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "z"
+trim-paths = "object"
